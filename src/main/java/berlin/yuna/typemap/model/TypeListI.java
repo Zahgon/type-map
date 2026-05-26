@@ -3,7 +3,6 @@ package berlin.yuna.typemap.model;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Stream;
-
 import static berlin.yuna.typemap.logic.TypeConverter.convertObj;
 import static berlin.yuna.typemap.model.Type.empty;
 import static berlin.yuna.typemap.model.Type.typeOf;
@@ -26,7 +25,7 @@ public interface TypeListI<C extends TypeListI<C>> extends List<Object>, TypeInf
      * @return this list instance
      */
     default C addR(final Object value) {
-        return addR(-1, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,25 +35,24 @@ public interface TypeListI<C extends TypeListI<C>> extends List<Object>, TypeInf
      * @return this list instance
      */
     default C addAllR(final Collection<?> collection) {
-        addAll(collection);
-        return (C) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("java:S1452")
     default Type<TypeMapI<?>> typeMapOpt() {
-        return empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("java:S1452")
     default Type<TypeListI<?>> typeListOpt() {
-        return typeOf(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Streams list content as index/value pairs.
      */
     default Stream<Pair<Integer, Object>> streamPairs() {
-        return streamPairs(null, (Object[]) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +61,7 @@ public interface TypeListI<C extends TypeListI<C>> extends List<Object>, TypeInf
      * @param valueType optional target type for values
      */
     default <V> Stream<Pair<Integer, V>> streamPairs(final Class<V> valueType) {
-        return streamPairs(valueType, (Object[]) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +71,6 @@ public interface TypeListI<C extends TypeListI<C>> extends List<Object>, TypeInf
      * @param path      path to a nested map/list
      */
     default <V> Stream<Pair<Integer, V>> streamPairs(final Class<V> valueType, final Object... path) {
-        return TypeInfo.super.streamAny(valueType, path)
-            .map(p -> new Pair<>(convertObj(p.key(), Integer.class), p.value()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

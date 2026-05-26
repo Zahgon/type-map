@@ -5,7 +5,6 @@ import berlin.yuna.typemap.model.TypeList;
 import org.w3c.dom.*;
 import org.xml.sax.ErrorHandler;
 import org.xml.sax.SAXParseException;
-
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -20,7 +19,6 @@ import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import static berlin.yuna.typemap.logic.ArgsDecoder.hasText;
 
 /**
@@ -36,13 +34,7 @@ public class XmlDecoder {
      * @return a {@code TypeList} representing the XML structure, or an empty {@code TypeList} if parsing fails.
      */
     public static TypeList xmlTypeOf(final File xml) {
-        if (xml == null)
-            return new TypeList();
-        try (final InputStream fileStream = Files.newInputStream(xml.toPath())) {
-            return xmlTypeOf(fileStream);
-        } catch (final Exception ignored) {
-            return new TypeList();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,15 +44,7 @@ public class XmlDecoder {
      * @return a {@code TypeList} representing the XML structure, or an empty {@code TypeList} if parsing fails.
      */
     public static TypeList xmlTypeOf(final InputStream xml) {
-        if (xml == null)
-            return new TypeList();
-        try (final Stream<Pair<String, Object>> stream = streamXmlObject(xml)) {
-            final TypeList result = new TypeList();
-            stream.forEach(result::add);
-            return result;
-        } catch (final Exception ignored) {
-            return new TypeList();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,9 +54,7 @@ public class XmlDecoder {
      * @return a {@code TypeList} representing the XML structure, or an empty {@code TypeList} if parsing fails.
      */
     public static TypeList xmlTypeOf(final String xml) {
-        if (xml == null)
-            return new TypeList();
-        return xmlTypeOf(new ByteArrayInputStream(xml.getBytes(Charset.defaultCharset())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,14 +64,7 @@ public class XmlDecoder {
      * @return an object representing the node's data, which could be text, a {@code Pair}, or a {@code TypeList}.
      */
     public static Object parseXmlNode(final Node node) {
-        // Document node as well?
-        if (node.getNodeType() == Node.ELEMENT_NODE) {
-            final TypeList result = new TypeList();
-            extractChildren(result, node);
-            extractAttributes(result, node);
-            return result;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,38 +74,7 @@ public class XmlDecoder {
      * @throws IllegalStateException if a configuration error occurs.
      */
     public static DocumentBuilder documentBuilder() {
-        try {
-            final DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
-            dbFactory.setValidating(false);
-            // Prevent XXE
-            dbFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            dbFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-            dbFactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-            dbFactory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-            dbFactory.setXIncludeAware(false);
-            dbFactory.setExpandEntityReferences(false);
-
-            final DocumentBuilder documentBuilder = dbFactory.newDocumentBuilder();
-            documentBuilder.setErrorHandler(new ErrorHandler() {
-                @Override
-                public void warning(final SAXParseException exception) {
-                    // ignored
-                }
-
-                @Override
-                public void error(final SAXParseException exception) {
-                    // ignored
-                }
-
-                @Override
-                public void fatalError(final SAXParseException exception) {
-                    // ignored
-                }
-            });
-            return documentBuilder;
-        } catch (final ParserConfigurationException e) {
-            throw new IllegalStateException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,10 +84,7 @@ public class XmlDecoder {
      * @return a {@code TypeList} representing the root element and its hierarchy.
      */
     public static TypeList toTypeMap(final Document document) {
-        final Element node = document.getDocumentElement();
-        node.normalize();
-
-        return new TypeList().addR(new Pair<>(node.getNodeName(), parseXmlNode(node)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,87 +132,65 @@ public class XmlDecoder {
      * @return stream of top-level element pairs
      */
     public static Stream<Pair<String, Object>> streamXmlObject(final InputStream xml, final Charset charset) {
-        if (xml == null)
-            return Stream.empty();
-        final var reader = charset == null
-            ? XmlStreams.reader(xml)
-            : XmlStreams.reader(new InputStreamReader(xml, charset));
-
-        final IteratorIterator iterator = new IteratorIterator(reader);
-        return StreamSupport.stream(Spliterators.spliteratorUnknownSize(iterator, Spliterator.ORDERED | Spliterator.NONNULL), false)
-            .onClose(() -> XmlStreams.closeQuietly(reader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final InputStream xml) {
-        return streamXmlObject(xml, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final String xml) {
-        return streamXmlObject(xml, Charset.defaultCharset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final CharSequence xml, final Charset charset) {
-        if (xml == null || xml.toString().isBlank())
-            return Stream.empty();
-        return streamXmlObject(new ByteArrayInputStream(xml.toString().getBytes(charset)), charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final CharSequence xml) {
-        return streamXmlObject(xml, Charset.defaultCharset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final File xml, final Charset charset) {
-        try {
-            return streamXmlObject(Files.newInputStream(xml.toPath()), charset);
-        } catch (final Exception e) {
-            throw new UncheckedIOException(new IOException(e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final File xml) {
-        return streamXmlObject(xml, Charset.defaultCharset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final java.nio.file.Path xml, final Charset charset) {
-        try {
-            return streamXmlObject(Files.newInputStream(xml), charset);
-        } catch (final Exception e) {
-            throw new UncheckedIOException(new IOException(e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final java.nio.file.Path xml) {
-        return streamXmlObject(xml, Charset.defaultCharset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final java.net.URI xml, final Charset charset) {
-        try {
-            return streamXmlObject(xml.toURL(), charset);
-        } catch (final Exception e) {
-            throw new UncheckedIOException(new IOException(e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final java.net.URI xml) {
-        return streamXmlObject(xml, Charset.defaultCharset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final java.net.URL xml, final Charset charset) {
-        try {
-            return streamXmlObject(xml.openStream(), charset);
-        } catch (final Exception e) {
-            throw new UncheckedIOException(new IOException(e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Stream<Pair<String, Object>> streamXmlObject(final java.net.URL xml) {
-        return streamXmlObject(xml, Charset.defaultCharset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class IteratorIterator implements java.util.Iterator<Pair<String, Object>> {
+
         private final XMLStreamReader reader;
+
         private final Deque<ElementFrame> stack = new ArrayDeque<>();
+
         private Pair<String, Object> next;
+
         private boolean finished;
 
         IteratorIterator(final XMLStreamReader reader) {
@@ -281,14 +200,12 @@ public class XmlDecoder {
 
         @Override
         public boolean hasNext() {
-            return next != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Pair<String, Object> next() {
-            final Pair<String, Object> current = next;
-            advance();
-            return current;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void advance() {
@@ -314,7 +231,6 @@ public class XmlDecoder {
                         final String text = frame.text.toString().trim();
                         if (hasText(text))
                             frame.content.add(text);
-
                         final Pair<String, Object> completed = new Pair<>(frame.name, frame.content);
                         if (stack.isEmpty()) {
                             next = completed;
@@ -333,8 +249,11 @@ public class XmlDecoder {
     }
 
     private static class ElementFrame {
+
         final String name;
+
         final TypeList content = new TypeList();
+
         final StringBuilder text = new StringBuilder();
 
         ElementFrame(final String name) {
@@ -343,6 +262,7 @@ public class XmlDecoder {
     }
 
     private static final class XmlStreams {
+
         private static XMLStreamReader reader(final InputStream in) {
             return createReader(factory(), in);
         }
@@ -360,9 +280,7 @@ public class XmlDecoder {
 
         private static XMLStreamReader createReader(final XMLInputFactory factory, final Object source) {
             try {
-                return source instanceof final InputStream input
-                    ? factory.createXMLStreamReader(input)
-                    : factory.createXMLStreamReader((InputStreamReader) source);
+                return source instanceof final InputStream input ? factory.createXMLStreamReader(input) : factory.createXMLStreamReader((InputStreamReader) source);
             } catch (final Exception e) {
                 throw new UncheckedIOException(new IOException(e));
             }

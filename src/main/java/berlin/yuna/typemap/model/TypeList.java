@@ -1,8 +1,6 @@
 package berlin.yuna.typemap.model;
 
-
 import berlin.yuna.typemap.logic.*;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,7 +12,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Optional.ofNullable;
 
@@ -59,7 +56,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Returns an empty list when input is null, blank, or cannot be parsed.
      */
     public static TypeList listOf(final String jsonOrXml) {
-        return JsonDecoder.listOf(jsonOrXml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +65,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Returns an empty list when input is null, blank, or cannot be parsed.
      */
     public static TypeList listOf(final CharSequence jsonOrXml) {
-        return JsonDecoder.listOf(jsonOrXml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +74,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final InputStream jsonOrXml) {
-        return JsonDecoder.listOf(jsonOrXml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +83,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Uses the provided charset for JSON content. Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final InputStream jsonOrXml, final Charset charset) {
-        return JsonDecoder.listOf(jsonOrXml, charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +92,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final Path jsonOrXml) {
-        return JsonDecoder.listOf(jsonOrXml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +101,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Uses the provided charset for JSON content. Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final Path jsonOrXml, final Charset charset) {
-        return JsonDecoder.listOf(jsonOrXml, charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +110,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final File jsonOrXml) {
-        return JsonDecoder.listOf(jsonOrXml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +119,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Uses the provided charset for JSON content. Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final File jsonOrXml, final Charset charset) {
-        return JsonDecoder.listOf(jsonOrXml, charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +128,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final URI jsonOrXml) {
-        return JsonDecoder.listOf(jsonOrXml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +137,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Uses the provided charset for JSON content. Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final URI jsonOrXml, final Charset charset) {
-        return JsonDecoder.listOf(jsonOrXml, charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +146,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final URL jsonOrXml) {
-        return JsonDecoder.listOf(jsonOrXml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,7 +155,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Uses the provided charset for JSON content. Returns an empty list when input is null or cannot be parsed.
      */
     public static TypeList listOf(final URL jsonOrXml, final Charset charset) {
-        return JsonDecoder.listOf(jsonOrXml, charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,9 +175,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      */
     @Deprecated(forRemoval = true)
     public static TypeList fromJson(final CharSequence jsonOrXml) {
-        return jsonOrXml == null
-            ? new TypeList()
-            : fromJson(jsonOrXml.toString());
+        return jsonOrXml == null ? new TypeList() : fromJson(jsonOrXml.toString());
     }
 
     /**
@@ -213,7 +208,6 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
         return input == null ? new TypeList() : JsonDecoder.listOf(input, charset);
     }
 
-
     /**
      * Parses XML string into a {@link TypeList}.
      *
@@ -231,9 +225,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      */
     @Deprecated(forRemoval = true)
     public static TypeList fromXml(final CharSequence xml) {
-        return xml == null
-            ? new TypeList()
-            : fromXml(xml.toString());
+        return xml == null ? new TypeList() : fromXml(xml.toString());
     }
 
     /**
@@ -260,34 +252,26 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * Parses CLI args string into a {@link TypeList}.
      */
     public static TypeList fromArgs(final String args) {
-        if (args == null || args.isBlank())
-            return new TypeList();
-        return new TypeList(Collections.singletonList(ArgsDecoder.argsOf(args)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Parses CLI args array into a {@link TypeList}.
      */
     public static TypeList fromArgs(final String[] args) {
-        if (args == null || args.length == 0)
-            return new TypeList();
-        return new TypeList(Collections.singletonList(ArgsDecoder.argsOf(String.join(" ", args))));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TypeList fromArgs(final CharSequence args) {
-        return args == null ? new TypeList() : fromArgs(args.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TypeList fromArgs(final Path args) {
-        try (InputStream in = Files.newInputStream(args)) {
-            return fromArgs(in);
-        } catch (final IOException ignored) {
-            return new TypeList();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TypeList fromArgs(final InputStream args) {
-        return fromArgs(readStream(args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,12 +283,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      */
     @Override
     public TypeList addR(final int index, final Object value) {
-        if (index >= 0 && index < this.size()) {
-            super.add(index, value);
-        } else {
-            super.add(value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,12 +294,7 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      * @return the updated {@link TypeList} instance for chaining.
      */
     public TypeList addR(final Object index, final Object value) {
-        if (index == null) {
-            super.add(value);
-        } else if (index instanceof Number) {
-            this.addR(((Number) index).intValue(), value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,15 +305,15 @@ public class TypeList extends ArrayList<Object> implements TypeListI<TypeList> {
      */
     @Override
     public Object get(final int index) {
-        return index >= 0 && index < this.size() ? super.get(index) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toJson() {
-        return JsonEncoder.toJson(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toXML() {
-        return XmlEncoder.toXml(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String readPath(final Path path) {

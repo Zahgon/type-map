@@ -1,12 +1,9 @@
 package berlin.yuna.typemap.model;
 
-
 import berlin.yuna.typemap.logic.ArgsDecoder;
 import berlin.yuna.typemap.logic.JsonDecoder;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import static java.util.Optional.ofNullable;
 
 /**
@@ -56,7 +53,7 @@ public class LinkedTypeMap extends LinkedHashMap<Object, Object> implements Type
      * @return the updated {@link LinkedTypeMap} instance for chaining.
      */
     public LinkedTypeMap addR(final Object key, final Object value) {
-        return putR(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,15 +63,6 @@ public class LinkedTypeMap extends LinkedHashMap<Object, Object> implements Type
      * @return a new {@link LinkedTypeMap} containing the specified mappings.
      */
     public static LinkedTypeMap linkedMapOf(final Object... input) {
-        if (input == null)
-            return new LinkedTypeMap();
-        if ((input.length & 1) != 0)
-            throw new InternalError("length is odd");
-
-        final LinkedTypeMap result = new LinkedTypeMap();
-        for (int i = 0; i < input.length; i += 2) {
-            result.put(input[i], input[i + 1]);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

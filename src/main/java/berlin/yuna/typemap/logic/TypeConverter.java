@@ -1,11 +1,9 @@
 package berlin.yuna.typemap.logic;
 
-
 import berlin.yuna.typemap.model.FunctionOrNull;
 import berlin.yuna.typemap.model.Pair;
 import berlin.yuna.typemap.model.TypeList;
 import berlin.yuna.typemap.model.TypeMap;
-
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -13,7 +11,6 @@ import java.util.function.Consumer;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
-
 import static berlin.yuna.typemap.config.TypeConversionRegister.TYPE_CONVERSIONS;
 
 @SuppressWarnings("java:S1168")
@@ -40,48 +37,9 @@ public class TypeConverter {
      * @param targetType The class of the target typeId.
      * @return The converted object of typeId {@code T}, or {@code null} if the conversion is not supported.
      */
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public static <T> T convertObj(final Object value, final Class<T> targetType) {
-        if (value == null) return null;
-        if (targetType.isInstance(value)) {
-            return targetType.cast(value);
-        }
-
-        // Handle non-empty arrays, collections, map
-        final Object firstValue = getFirstItem(value);
-        if (firstValue != null) {
-            return convertObj(firstValue, targetType);
-        }
-
-        // Enums
-        if (targetType.isEnum()) {
-            final Enum anEnum = enumOf(value, (Class<Enum>) targetType);
-            if (anEnum != null) {
-                return (T) anEnum;
-            }
-        }
-
-        final Class<?> sourceType = value.getClass();
-        final Map<Class<?>, FunctionOrNull> conversions = TYPE_CONVERSIONS.getOrDefault(targetType, Collections.emptyMap());
-
-        // First try to find exact match
-        final FunctionOrNull exactMatch = conversions.get(sourceType);
-        if (exactMatch != null) {
-            return targetType.cast(exactMatch.apply(value));
-        }
-
-        // Fallback to more general converters
-        for (final Map.Entry<Class<?>, FunctionOrNull> entry : conversions.entrySet()) {
-            if (entry.getKey().isAssignableFrom(sourceType)) {
-                return targetType.cast(entry.getValue().apply(value));
-            }
-        }
-
-        // Fallback to string convert
-        if (!String.class.equals(sourceType)) {
-            return convertObj(String.valueOf(value), targetType);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +50,7 @@ public class TypeConverter {
      * @return A new map of typeId {@code M} with keys and values converted to types {@code K} and {@code V}. Returns {@code null} if the output map is {@code null}.
      */
     public static TypeMap mapOf(final Map<?, ?> input) {
-        return mapOf(input, TypeMap::new, Object.class, Object.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +65,7 @@ public class TypeConverter {
      * @return A new map of typeId {@code M} with keys and values converted to types {@code K} and {@code V}. Returns {@code null} if the output map is {@code null}.
      */
     public static <K, V> Map<K, V> mapOf(final Map<?, ?> input, final Class<K> keyType, final Class<V> valueType) {
-        return mapOf(input, LinkedHashMap::new, keyType, valueType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,25 +82,7 @@ public class TypeConverter {
      * @return A new map of typeId {@code M} with keys and values converted to types {@code K} and {@code V}. Returns {@code null} if the output map is {@code null}.
      */
     public static <K, V, M extends Map<K, V>> M mapOf(final Map<?, ?> input, final Supplier<M> output, final Class<K> keyType, final Class<V> valueType) {
-        if (output == null) {
-            return null;
-        } else if (input == null || keyType == null || valueType == null) {
-            return output.get();
-        }
-
-        final M result = output.get();
-        if (result == null) {
-            return null;
-        }
-        input.forEach((key, value) -> {
-            final K convertedKey = convertObj(key, keyType);
-            final V convertedValue = convertObj(value, valueType);
-            if (convertedKey != null && convertedValue != null) {
-                result.put(convertedKey, convertedValue);
-            }
-        });
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +103,7 @@ public class TypeConverter {
      * </p>
      */
     public static TypeList collectionOf(final Object input) {
-        return collectionOf(input, TypeList::new, Object.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +126,7 @@ public class TypeConverter {
      * </p>
      */
     public static <E> List<E> collectionOf(final Object input, final Class<E> itemType) {
-        return collectionOf(input, ArrayList::new, itemType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,29 +151,7 @@ public class TypeConverter {
      * </p>
      */
     public static <T extends Collection<E>, E> T collectionOf(final Object input, final Supplier<? extends T> output, final Class<E> itemType) {
-        if (output == null) {
-            return null;
-        } else if (input != null && itemType != null) {
-            if (input instanceof Collection<?>) {
-                final Collection<?> noTypeCollection = (Collection<?>) input;
-                return collectionOf(noTypeCollection, output, itemType);
-            } else if (input.getClass().isArray()) {
-                final Collection<Object> noTypeCollection = new ArrayList<>();
-                iterateOverArray(input, item -> noTypeCollection.add(convertObj(item, itemType)));
-                return collectionOf(noTypeCollection, output, itemType);
-            } else {
-                final E converted = convertObj(input, itemType);
-                if (converted != null) {
-                    final T result = output.get();
-                    if (result == null) {
-                        return null;
-                    }
-                    result.add(converted);
-                    return result;
-                }
-            }
-        }
-        return output.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,9 +165,7 @@ public class TypeConverter {
      * @return an array of the specified component type.
      */
     public static <E> E[] arrayOf(final Object object, final E[] typeIndicator, final Class<E> componentType) {
-        ArrayList<E> result = collectionOf(object, ArrayList::new, componentType);
-        result = result == null ? new ArrayList<>() : result;
-        return result.toArray(Arrays.copyOf(typeIndicator, result.size()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,9 +179,7 @@ public class TypeConverter {
      * @return an array of the specified component type.
      */
     public static <E> E[] arrayOf(final Object object, final IntFunction<E[]> generator, final Class<E> componentType) {
-        ArrayList<E> result = collectionOf(object, ArrayList::new, componentType);
-        result = result == null ? new ArrayList<>() : result;
-        return result.stream().toArray(generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,7 +192,7 @@ public class TypeConverter {
      * @return an array of the specified component type.
      */
     public static <E> E[] arrayOf(final Object[] array, final E[] typeIndicator, final Class<E> componentType) {
-        return arrayOf(Arrays.stream(array).collect(Collectors.toList()), typeIndicator, componentType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,7 +205,7 @@ public class TypeConverter {
      * @return an array of the specified component type.
      */
     public static <E> E[] arrayOf(final Object[] array, final IntFunction<E[]> generator, final Class<E> componentType) {
-        return arrayOf(Arrays.stream(array).collect(Collectors.toList()), generator, componentType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,20 +218,7 @@ public class TypeConverter {
      * @return the enum constant corresponding to the given string, or null if no match is found.
      */
     public static <T extends Enum<T>> T enumOf(final Object value, final Class<T> enumType) {
-        try {
-            if(value instanceof Number) {
-                final int ordinal = ((Number) value).intValue();
-                final T[] enumConstants = enumType.getEnumConstants();
-                if (ordinal >= 0 && ordinal < enumConstants.length) {
-                    return enumConstants[ordinal];
-                }
-                return null;
-            } else {
-                return Enum.valueOf(enumType, String.valueOf(value));
-            }
-        } catch (final IllegalArgumentException ignored) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,22 +234,7 @@ public class TypeConverter {
      * @return The first element of the provided Collection, Array, or Map, or null if it's empty or not an instance of these types.
      */
     public static Object getFirstItem(final Object value) {
-        if (value instanceof Collection<?>) {
-            final Collection<?> collection = (Collection<?>) value;
-            return collection.isEmpty() ? null : collection.iterator().next();
-        } else if (value.getClass().isArray()) {
-            return getFirstFromArray(value);
-        } else if (value instanceof Map<?, ?>) {
-            final Map<?, ?> map = (Map<?, ?>) value;
-            if (!map.isEmpty()) {
-                final Map.Entry<?, ?> first = map.entrySet().iterator().next();
-                return first.getKey() == null || "".equals(first.getKey()) ? first.getValue() : first.getKey();
-            }
-        } else if (value instanceof Map.Entry<?, ?>) {
-            final Map.Entry<?, ?> pair = (Map.Entry<?, ?>) value;
-            return pair.getKey() == null || "".equals(pair.getKey()) ? pair.getValue() : pair.getKey();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -365,43 +251,7 @@ public class TypeConverter {
      */
     @SuppressWarnings("java:S3776")
     public static void iterateOverArray(final Object array, final Consumer<Object> consumer) {
-        if (array instanceof Object[]) {
-            for (final Object item : (Object[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof int[]) {
-            for (final int item : (int[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof long[]) {
-            for (final long item : (long[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof double[]) {
-            for (final double item : (double[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof float[]) {
-            for (final float item : (float[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof boolean[]) {
-            for (final boolean item : (boolean[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof char[]) {
-            for (final char item : (char[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof byte[]) {
-            for (final byte item : (byte[]) array) {
-                consumer.accept(item);
-            }
-        } else if (array instanceof short[]) {
-            for (final short item : (short[]) array) {
-                consumer.accept(item);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Object getFirstFromArray(final Object value) {

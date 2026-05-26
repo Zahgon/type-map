@@ -1,11 +1,8 @@
 package berlin.yuna.typemap.model;
 
-
 import berlin.yuna.typemap.logic.JsonDecoder;
-
 import java.util.ArrayList;
 import java.util.Collection;
-
 import static java.util.Optional.ofNullable;
 
 /**
@@ -54,10 +51,7 @@ public class TypeSet extends ArrayList<Object> implements TypeListI<TypeSet> {
      */
     @Override
     public boolean add(final Object value) {
-        if (!this.contains(value)) {
-            return super.add(value);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,13 +62,7 @@ public class TypeSet extends ArrayList<Object> implements TypeListI<TypeSet> {
      */
     @Override
     public void add(final int index, final Object value) {
-        if (!this.contains(value)) {
-            if (index >= 0 && index < this.size()) {
-                super.add(index, value);
-            } else {
-                super.add(value);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,13 +91,7 @@ public class TypeSet extends ArrayList<Object> implements TypeListI<TypeSet> {
      */
     @Override
     public boolean addAll(final Collection<?> collection) {
-        boolean modified = false;
-        for (final Object value : collection) {
-            if (add(value)) {
-                modified = true;
-            }
-        }
-        return modified;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,8 +103,7 @@ public class TypeSet extends ArrayList<Object> implements TypeListI<TypeSet> {
      */
     @Override
     public TypeSet addR(final int index, final Object value) {
-        this.add(index, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,12 +114,7 @@ public class TypeSet extends ArrayList<Object> implements TypeListI<TypeSet> {
      * @return the updated {@link TypeSet} instance for chaining.
      */
     public TypeSet addR(final Object index, final Object value) {
-        if (index == null) {
-            super.add(value);
-        } else if (index instanceof Number) {
-            this.addR(((Number) index).intValue(), value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,6 +125,6 @@ public class TypeSet extends ArrayList<Object> implements TypeListI<TypeSet> {
      */
     @Override
     public Object get(final int index) {
-        return index >= 0 && index < this.size() ? super.get(index) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

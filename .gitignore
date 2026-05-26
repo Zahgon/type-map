@@ -47,3 +47,8 @@ __pycache__
 
 lib/
 node_modules
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

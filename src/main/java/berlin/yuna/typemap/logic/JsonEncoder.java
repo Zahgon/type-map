@@ -6,15 +6,15 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.IntFunction;
 import java.util.stream.Collectors;
-
 import static berlin.yuna.typemap.logic.TypeConverter.arrayOf;
 import static berlin.yuna.typemap.logic.TypeConverter.convertObj;
 
 public class JsonEncoder {
 
-    @SuppressWarnings({"java:S2386"})
+    @SuppressWarnings({ "java:S2386" })
     public static final Map<Character, String> JSON_ESCAPE_SEQUENCES = new HashMap<>();
-    @SuppressWarnings({"java:S2386"})
+
+    @SuppressWarnings({ "java:S2386" })
     public static final Map<String, String> JSON_UNESCAPE_SEQUENCES = new HashMap<>();
 
     static {
@@ -41,17 +41,7 @@ public class JsonEncoder {
      *         If the object is null, returns "{}".
      */
     public static String toJson(final Object object) {
-        if (object == null) {
-            return "{}";
-        } else if (object instanceof Map) {
-            return jsonOf((Map<?, ?>) object);
-        } else if (object instanceof Collection) {
-            return jsonOf((Collection<?>) object);
-        } else if (object.getClass().isArray()) {
-            return jsonOfArray(object, Object[]::new, Object.class);
-        } else {
-            return "{" + jsonify(object) + "}";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,11 +52,8 @@ public class JsonEncoder {
      * @return The escaped JSON string.
      */
     public static String escapeJsonValue(final String str) {
-        return str == null ? null : str.chars()
-            .mapToObj(c -> escapeJson((char) c))
-            .collect(Collectors.joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Escapes a character for JSON.
@@ -76,7 +63,7 @@ public class JsonEncoder {
      * @return The escaped JSON character as a String.
      */
     public static String escapeJson(final char c) {
-        return JSON_ESCAPE_SEQUENCES.getOrDefault(c, (c < 32 || c >= 127) ? String.format("\\u%04x", (int) c) : String.valueOf(c));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,30 +81,20 @@ public class JsonEncoder {
      * @return The unescaped version of the JSON string.
      */
     public static String unescapeJson(final String str) {
-        String result = str;
-        for (final Map.Entry<String, String> entry : JSON_UNESCAPE_SEQUENCES.entrySet()) {
-            result = result.replace(entry.getKey(), entry.getValue());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String jsonOf(final Map<?, ?> map) {
-        return map.entrySet().stream()
-            .map(entry -> jsonify(entry.getKey()) + ":" + jsonify(entry.getValue()))
-            .collect(Collectors.joining(",", "{", "}"));
+        return map.entrySet().stream().map(entry -> jsonify(entry.getKey()) + ":" + jsonify(entry.getValue())).collect(Collectors.joining(",", "{", "}"));
     }
 
     private static String jsonOf(final Collection<?> collection) {
-        return collection.stream()
-            .map(JsonEncoder::jsonify)
-            .collect(Collectors.joining(",", "[", "]"));
+        return collection.stream().map(JsonEncoder::jsonify).collect(Collectors.joining(",", "[", "]"));
     }
 
     @SuppressWarnings("SameParameterValue")
     private static <E> String jsonOfArray(final Object object, final IntFunction<E[]> generator, final Class<E> componentType) {
-        return object.getClass().isArray() ? Arrays.stream(arrayOf(object, generator, componentType))
-            .map(JsonEncoder::jsonify)
-            .collect(Collectors.joining(",", "[", "]")) : "null";
+        return object.getClass().isArray() ? Arrays.stream(arrayOf(object, generator, componentType)).map(JsonEncoder::jsonify).collect(Collectors.joining(",", "[", "]")) : "null";
     }
 
     private static String jsonify(final Object obj) {

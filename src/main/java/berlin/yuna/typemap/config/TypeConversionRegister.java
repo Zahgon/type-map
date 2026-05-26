@@ -1,9 +1,7 @@
 package berlin.yuna.typemap.config;
 
-
 import berlin.yuna.typemap.logic.TypeConverter;
 import berlin.yuna.typemap.model.FunctionOrNull;
-
 import java.io.File;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -28,10 +26,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
-
 import static java.time.temporal.ChronoField.NANO_OF_SECOND;
 import static java.util.Arrays.asList;
-
 
 /**
  * Manages type conversions between different classes.
@@ -46,7 +42,7 @@ public class TypeConversionRegister<S, T> {
      * The nested map's key is the source type, and the value is the conversion
      * function that can convert from the source type to the target type.
      */
-    @SuppressWarnings({"rawtypes", "java:S2386"})
+    @SuppressWarnings({ "rawtypes", "java:S2386" })
     public static final Map<Class<?>, Map<Class<?>, FunctionOrNull>> TYPE_CONVERSIONS = new ConcurrentHashMap<>();
 
     /**
@@ -60,7 +56,7 @@ public class TypeConversionRegister<S, T> {
      * @param conversion The function that will perform the conversion.
      */
     public static <S, T> void registerTypeConvert(final Class<S> sourceType, final Class<T> targetType, final FunctionOrNull<S, T> conversion) {
-        TYPE_CONVERSIONS.computeIfAbsent(targetType, k -> new HashMap<>()).put(sourceType, conversion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,124 +66,29 @@ public class TypeConversionRegister<S, T> {
      * parsing date strings that may be in various formats.
      */
     @SuppressWarnings("java:S2386")
-    public static final DateTimeFormatter[] DATE_TIME_FORMATTERS = {
-        DateTimeFormatter.ISO_ZONED_DATE_TIME,
-        DateTimeFormatter.ISO_OFFSET_DATE_TIME,
-        DateTimeFormatter.ISO_ORDINAL_DATE,
-        DateTimeFormatter.RFC_1123_DATE_TIME,
-        DateTimeFormatter.ISO_LOCAL_DATE_TIME,
-        DateTimeFormatter.ISO_OFFSET_DATE,
-        DateTimeFormatter.ISO_LOCAL_TIME,
-        DateTimeFormatter.ISO_OFFSET_TIME,
-        DateTimeFormatter.ISO_LOCAL_DATE,
-        DateTimeFormatter.BASIC_ISO_DATE,
-        DateTimeFormatter.ISO_DATE_TIME,
-        DateTimeFormatter.ISO_INSTANT,
-        DateTimeFormatter.ISO_DATE,
-        DateTimeFormatter.ISO_TIME,
-        DateTimeFormatter.ISO_WEEK_DATE,
-        // String.valueOf(new Date())
-        new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern("EEE MMM dd HH:mm:ss ").appendZoneText(TextStyle.SHORT).appendPattern(" yyyy").toFormatter(Locale.ENGLISH),
-
-        new DateTimeFormatterBuilder().parseCaseInsensitive()
-            .appendValue(java.time.temporal.ChronoField.MONTH_OF_YEAR)
-            .appendLiteral('/')
-            .appendValue(java.time.temporal.ChronoField.DAY_OF_MONTH)
-            .appendLiteral('/')
-            .appendValueReduced(java.time.temporal.ChronoField.YEAR, 2, 2, 2000)
-            .optionalStart().appendLiteral(' ')
-            .appendPattern("H[:m][:s][.SSSSSSSSS]")
-            .optionalStart().appendLiteral(' ').appendPattern("[XXX][XX][X]").optionalEnd()
-            .optionalStart().appendLiteral(' ').appendPattern("a").optionalEnd()
-            .optionalEnd()
-            .toFormatter(Locale.ENGLISH),
-
-        // Java Date.toString() e.g. "Wed Oct 10 20:19:24 CEST 2018"
-        new DateTimeFormatterBuilder().parseCaseInsensitive()
-            .appendPattern("EEE MMM dd HH:mm:ss ")
-            .appendZoneText(TextStyle.SHORT)
-            .appendPattern(" uuuu")
-            .toFormatter(Locale.ENGLISH),
-
-        // ISO_LOCAL_DT_SPACE
-        fmtFlex("uuuu-MM-dd HH:mm[:ss][.SSSSSSSSS]"),
-
-        // EU_DOT_WITH_OPT_TIME
-        fmtFlex("d.M.uuuu[ HH[:mm][:ss][.SSSSSSSSS]]", Locale.GERMAN),
-
-        //US_SLASH_24H
-        new DateTimeFormatterBuilder().parseCaseInsensitive()
-            .appendPattern("M/d/uuuu[ HH[:mm][:ss][.SSSSSSSSS]]")
-            .toFormatter(Locale.ENGLISH),
-
-        // US_SLASH_12H
-        new DateTimeFormatterBuilder().parseCaseInsensitive()
-            .appendPattern("M/d/uuuu hh[:mm][:ss][.SSSSSSSSS] a")
-            .toFormatter(Locale.ENGLISH),
-
-        // JS_GMT
-        new DateTimeFormatterBuilder().parseCaseInsensitive()
-            .appendPattern("EEE MMM dd uuuu HH:mm:ss 'GMT'XX")
-            .toFormatter(Locale.ENGLISH),
-
-        // --- New: tolerant ISO-ish & fractional seconds (up to 9), with/without 'T', with/without offset ---
-        fmtFlex("uuuu-MM-dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XXX]"),
-        fmt("uuuu-MM-dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XX]"),
-        fmt("uuuu-MM-dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][X]"),
-
-        // Single digit month/day + space or 'T'
-        fmt("uuuu-M-d['T'][' ']H:m[:s][.SSSSSSSSS][XXX]"),
-        fmtFlex("uuuu-M-d['T'][' ']H:m[:s][.SSSSSSSSS][XX]"),
-        fmt("uuuu-M-d['T'][' ']H:m[:s][.SSSSSSSSS][X]"),
-
-        // Year-first slashes with optional 'T' or space, optional seconds/fraction, optional offset
-        fmt("uuuu/MM/dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XXX]"),
-        fmt("uuuu/MM/dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XX]"),
-        fmtFlex("uuuu/MM/dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][X]"),
-
-// Single-digit month/day variant
-        fmt("uuuu/M/d['T'][' ']H:m[:s][.SSSSSSSSS][XXX]"),
-        fmt("uuuu/M/d['T'][' ']H:m[:s][.SSSSSSSSS][XX]"),
-        fmt("uuuu/M/d['T'][' ']H:m[:s][.SSSSSSSSS][X]"),
-
-        // Date-only variants
-        fmt("uuuu-MM-dd"),
-        fmt("uuuu-M-d"),
-        fmt("uuuu/MM/dd"),
-        fmt("uuuu/M/d"),
-
-        // German/EU numeric
-        fmtFlex("dd.MM.uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.GERMAN),
-        fmt("d.M.uuuu[' 'H[:m][:s][.SSSSSSSSS][XXX]]", Locale.GERMAN),
-        // Day-first slashes and dashes
-        fmt("dd/MM/uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]"),
-        fmt("d/M/uuuu[' 'H[:m][:s][.SSSSSSSSS][XXX]]"),
-        fmt("dd-MM-uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]"),
-        fmt("d-M-uuuu[' 'H[:m][:s][.SSSSSSSSS][XXX]]"),
-
-        // US style (month-first), with optional 12-hour clock + AM/PM
-        fmtFlex("MM/dd/uuuu[' 'hh[:mm][:ss][.SSSSSSSSS][ XXX][ XX][ X]][ a]"),
-        fmt("M/d/uuuu[' 'h[:m][:s][.SSSSSSSSS][ XXX][ XX][ X]][ a]"),
-
-        // Textual months (English & German), day with dot tolerated for German
-        fmtFlex("d MMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.ENGLISH),
-        fmt("d MMMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.ENGLISH),
-        fmt("d. MMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.GERMAN),
-        fmt("d. MMMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.GERMAN),
-
-        // JavaScript Date.toString without trailing TZ name in parentheses:
-        // "Thu Aug 22 2024 15:01:02 GMT+0200"
-        fmt("EEE MMM dd uuuu HH:mm:ss 'GMT'XX", Locale.ENGLISH),
-
-        // RFC822-like without weekday (seen in emails/logs)
-        fmt("dd MMM uuuu HH:mm[:ss] z", Locale.ENGLISH),
-    };
+    public static final DateTimeFormatter[] DATE_TIME_FORMATTERS = { DateTimeFormatter.ISO_ZONED_DATE_TIME, DateTimeFormatter.ISO_OFFSET_DATE_TIME, DateTimeFormatter.ISO_ORDINAL_DATE, DateTimeFormatter.RFC_1123_DATE_TIME, DateTimeFormatter.ISO_LOCAL_DATE_TIME, DateTimeFormatter.ISO_OFFSET_DATE, DateTimeFormatter.ISO_LOCAL_TIME, DateTimeFormatter.ISO_OFFSET_TIME, DateTimeFormatter.ISO_LOCAL_DATE, DateTimeFormatter.BASIC_ISO_DATE, DateTimeFormatter.ISO_DATE_TIME, DateTimeFormatter.ISO_INSTANT, DateTimeFormatter.ISO_DATE, DateTimeFormatter.ISO_TIME, DateTimeFormatter.ISO_WEEK_DATE, // String.valueOf(new Date())
+    new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern("EEE MMM dd HH:mm:ss ").appendZoneText(TextStyle.SHORT).appendPattern(" yyyy").toFormatter(Locale.ENGLISH), new DateTimeFormatterBuilder().parseCaseInsensitive().appendValue(java.time.temporal.ChronoField.MONTH_OF_YEAR).appendLiteral('/').appendValue(java.time.temporal.ChronoField.DAY_OF_MONTH).appendLiteral('/').appendValueReduced(java.time.temporal.ChronoField.YEAR, 2, 2, 2000).optionalStart().appendLiteral(' ').appendPattern("H[:m][:s][.SSSSSSSSS]").optionalStart().appendLiteral(' ').appendPattern("[XXX][XX][X]").optionalEnd().optionalStart().appendLiteral(' ').appendPattern("a").optionalEnd().optionalEnd().toFormatter(Locale.ENGLISH), // Java Date.toString() e.g. "Wed Oct 10 20:19:24 CEST 2018"
+    new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern("EEE MMM dd HH:mm:ss ").appendZoneText(TextStyle.SHORT).appendPattern(" uuuu").toFormatter(Locale.ENGLISH), // ISO_LOCAL_DT_SPACE
+    fmtFlex("uuuu-MM-dd HH:mm[:ss][.SSSSSSSSS]"), // EU_DOT_WITH_OPT_TIME
+    fmtFlex("d.M.uuuu[ HH[:mm][:ss][.SSSSSSSSS]]", Locale.GERMAN), //US_SLASH_24H
+    new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern("M/d/uuuu[ HH[:mm][:ss][.SSSSSSSSS]]").toFormatter(Locale.ENGLISH), // US_SLASH_12H
+    new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern("M/d/uuuu hh[:mm][:ss][.SSSSSSSSS] a").toFormatter(Locale.ENGLISH), // JS_GMT
+    new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern("EEE MMM dd uuuu HH:mm:ss 'GMT'XX").toFormatter(Locale.ENGLISH), // --- New: tolerant ISO-ish & fractional seconds (up to 9), with/without 'T', with/without offset ---
+    fmtFlex("uuuu-MM-dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XXX]"), fmt("uuuu-MM-dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XX]"), fmt("uuuu-MM-dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][X]"), // Single digit month/day + space or 'T'
+    fmt("uuuu-M-d['T'][' ']H:m[:s][.SSSSSSSSS][XXX]"), fmtFlex("uuuu-M-d['T'][' ']H:m[:s][.SSSSSSSSS][XX]"), fmt("uuuu-M-d['T'][' ']H:m[:s][.SSSSSSSSS][X]"), // Year-first slashes with optional 'T' or space, optional seconds/fraction, optional offset
+    fmt("uuuu/MM/dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XXX]"), fmt("uuuu/MM/dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][XX]"), fmtFlex("uuuu/MM/dd['T'][' ']HH:mm[:ss][.SSSSSSSSS][X]"), // Single-digit month/day variant
+    fmt("uuuu/M/d['T'][' ']H:m[:s][.SSSSSSSSS][XXX]"), fmt("uuuu/M/d['T'][' ']H:m[:s][.SSSSSSSSS][XX]"), fmt("uuuu/M/d['T'][' ']H:m[:s][.SSSSSSSSS][X]"), // Date-only variants
+    fmt("uuuu-MM-dd"), fmt("uuuu-M-d"), fmt("uuuu/MM/dd"), fmt("uuuu/M/d"), // German/EU numeric
+    fmtFlex("dd.MM.uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.GERMAN), fmt("d.M.uuuu[' 'H[:m][:s][.SSSSSSSSS][XXX]]", Locale.GERMAN), // Day-first slashes and dashes
+    fmt("dd/MM/uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]"), fmt("d/M/uuuu[' 'H[:m][:s][.SSSSSSSSS][XXX]]"), fmt("dd-MM-uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]"), fmt("d-M-uuuu[' 'H[:m][:s][.SSSSSSSSS][XXX]]"), // US style (month-first), with optional 12-hour clock + AM/PM
+    fmtFlex("MM/dd/uuuu[' 'hh[:mm][:ss][.SSSSSSSSS][ XXX][ XX][ X]][ a]"), fmt("M/d/uuuu[' 'h[:m][:s][.SSSSSSSSS][ XXX][ XX][ X]][ a]"), // Textual months (English & German), day with dot tolerated for German
+    fmtFlex("d MMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.ENGLISH), fmt("d MMMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.ENGLISH), fmt("d. MMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.GERMAN), fmt("d. MMMM uuuu[' 'HH[:mm][:ss][.SSSSSSSSS][XXX]]", Locale.GERMAN), // JavaScript Date.toString without trailing TZ name in parentheses:
+    // "Thu Aug 22 2024 15:01:02 GMT+0200"
+    fmt("EEE MMM dd uuuu HH:mm:ss 'GMT'XX", Locale.ENGLISH), // RFC822-like without weekday (seen in emails/logs)
+    fmt("dd MMM uuuu HH:mm[:ss] z", Locale.ENGLISH) };
 
     private static DateTimeFormatter fmt(final String pattern, final Locale locale) {
-        return new DateTimeFormatterBuilder()
-            .parseCaseInsensitive()
-            .appendPattern(pattern)
-            .toFormatter(locale);
+        return new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern(pattern).toFormatter(locale);
     }
 
     private static DateTimeFormatter fmt(final String pattern) {
@@ -201,19 +102,19 @@ public class TypeConversionRegister<S, T> {
     private static DateTimeFormatter fmtFlex(final String pattern, final Locale locale) {
         final String token = "[.SSSSSSSSS]";
         final DateTimeFormatterBuilder b = new DateTimeFormatterBuilder().parseCaseInsensitive();
-
         int start = 0;
         int idx;
         while ((idx = pattern.indexOf(token, start)) >= 0) {
             final String head = pattern.substring(start, idx);
-            if (!head.isEmpty()) b.appendPattern(head);
+            if (!head.isEmpty())
+                b.appendPattern(head);
             // replace the token with an optional fractional part including the decimal point
             b.optionalStart().appendFraction(NANO_OF_SECOND, 1, 9, true).optionalEnd();
             start = idx + token.length();
         }
         final String tail = pattern.substring(start);
-        if (!tail.isEmpty()) b.appendPattern(tail);
-
+        if (!tail.isEmpty())
+            b.appendPattern(tail);
         return b.toFormatter(locale);
     }
 
@@ -230,26 +131,7 @@ public class TypeConversionRegister<S, T> {
      * - "org.junit" is for excluding JUnit-specific classes, especially relevant in testing scenarios.
      */
     @SuppressWarnings("java:S2386")
-    public static final List<String> IGNORED_TRACE_ELEMENTS = new ArrayList<>(asList(
-        "sun.",
-        "java.",
-        "javax.",
-        "net.sf",
-        "com.sun.",
-        "org.slf4j.",
-        "org.junit.",
-        "sun.reflect",
-        "com.google.",
-        "org.quartz.",
-        "org.apache.",
-        "com.mongodb.",
-        "org.eclipse.",
-        "jdk.internal.",
-        "com.intellij.",
-        "org.hibernate.",
-        "io.micrometer.",
-        "org.springframework."
-    ));
+    public static final List<String> IGNORED_TRACE_ELEMENTS = new ArrayList<>(asList("sun.", "java.", "javax.", "net.sf", "com.sun.", "org.slf4j.", "org.junit.", "sun.reflect", "com.google.", "org.quartz.", "org.apache.", "com.mongodb.", "org.eclipse.", "jdk.internal.", "com.intellij.", "org.hibernate.", "io.micrometer.", "org.springframework."));
 
     static {
         // NUMBERS
@@ -263,7 +145,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Number.class, BigDecimal.class, number -> BigDecimal.valueOf(number.doubleValue()));
         registerTypeConvert(Number.class, Number.class, number -> number);
         registerTypeConvert(Number.class, Boolean.class, number -> number.intValue() == 1);
-
         // ATOMIC TYPES
         registerTypeConvert(AtomicInteger.class, Integer.class, AtomicInteger::get);
         registerTypeConvert(Number.class, AtomicInteger.class, number -> new AtomicInteger(number.intValue()));
@@ -274,7 +155,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(String.class, AtomicBoolean.class, string -> new AtomicBoolean(Boolean.parseBoolean(string) || "1".equals(string)));
         registerTypeConvert(String.class, AtomicInteger.class, string -> new AtomicInteger(Integer.parseInt(string)));
         registerTypeConvert(String.class, AtomicLong.class, string -> new AtomicLong(Long.parseLong(string)));
-
         // PRIMITIVES TO WRAPPERS
         registerTypeConvert(int.class, Integer.class, Integer::valueOf);
         registerTypeConvert(long.class, Long.class, Long::valueOf);
@@ -292,7 +172,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Double.class, double.class, Double::doubleValue);
         registerTypeConvert(Character.class, char.class, Character::charValue);
         registerTypeConvert(Boolean.class, boolean.class, Boolean::booleanValue);
-
         // STRINGS
         registerTypeConvert(String.class, Character.class, string -> string.charAt(0));
         registerTypeConvert(Character.class, String.class, Object::toString);
@@ -313,7 +192,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(StringBuilder.class, String.class, StringBuilder::toString);
         registerTypeConvert(String.class, StringBuilder.class, StringBuilder::new);
         registerTypeConvert(String.class, Charset.class, Charset::forName);
-
         // PATH
         registerTypeConvert(Path.class, File.class, Path::toFile);
         registerTypeConvert(Path.class, URI.class, Path::toUri);
@@ -341,13 +219,11 @@ public class TypeConversionRegister<S, T> {
             }
         });
         registerTypeConvert(String.class, URI.class, URI::new);
-
         // NET
         registerTypeConvert(InetAddress.class, String.class, InetAddress::toString);
         registerTypeConvert(String.class, InetAddress.class, InetAddress::getByName);
         registerTypeConvert(String.class, Inet4Address.class, string -> (Inet4Address) InetAddress.getByName(string));
         registerTypeConvert(String.class, Inet6Address.class, string -> (Inet6Address) InetAddress.getByName(string));
-
         // TIME LONG
         registerTypeConvert(Long.class, Date.class, timestamp -> new Date(toTimestampMs(timestamp)));
         registerTypeConvert(Long.class, Instant.class, timestamp -> Instant.ofEpochMilli(toTimestampMs(timestamp)));
@@ -364,7 +240,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Long.class, java.sql.Date.class, timestamp -> new java.sql.Date(toTimestampMs(timestamp)));
         registerTypeConvert(Long.class, Time.class, timestamp -> new Time(toTimestampMs(timestamp)));
         registerTypeConvert(Long.class, Timestamp.class, timestamp -> new Timestamp(toTimestampMs(timestamp)));
-
         // DATE
         registerTypeConvert(Date.class, Long.class, Date::getTime);
         registerTypeConvert(Date.class, Instant.class, Date::toInstant);
@@ -377,7 +252,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Date.class, java.sql.Date.class, date -> new java.sql.Date(date.getTime()));
         registerTypeConvert(Date.class, Time.class, date -> new Time(date.getTime()));
         registerTypeConvert(Date.class, Timestamp.class, date -> new Timestamp(date.getTime()));
-
         // INSTANT
         registerTypeConvert(Instant.class, Long.class, Instant::toEpochMilli);
         registerTypeConvert(Instant.class, Date.class, Date::from);
@@ -390,7 +264,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Instant.class, java.sql.Date.class, instant -> new java.sql.Date(instant.toEpochMilli()));
         registerTypeConvert(Instant.class, Time.class, instant -> new Time(instant.toEpochMilli()));
         registerTypeConvert(Instant.class, Timestamp.class, Timestamp::from);
-
         // CALENDAR
         registerTypeConvert(Calendar.class, Long.class, Calendar::getTimeInMillis);
         registerTypeConvert(Calendar.class, Instant.class, Calendar::toInstant);
@@ -403,7 +276,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Calendar.class, java.sql.Date.class, calendar -> new java.sql.Date(calendar.getTimeInMillis()));
         registerTypeConvert(Calendar.class, Time.class, calendar -> new Time(calendar.getTimeInMillis()));
         registerTypeConvert(Calendar.class, Timestamp.class, calendar -> new Timestamp(calendar.getTimeInMillis()));
-
         // LOCAL DATE TIME
         registerTypeConvert(LocalDateTime.class, Long.class, ldt -> ldt.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli());
         registerTypeConvert(LocalDateTime.class, Instant.class, ldt -> ldt.atZone(ZoneId.systemDefault()).toInstant());
@@ -416,8 +288,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(LocalDateTime.class, java.sql.Date.class, ldt -> java.sql.Date.valueOf(ldt.toLocalDate()));
         registerTypeConvert(LocalDateTime.class, Time.class, ldt -> Time.valueOf(ldt.toLocalTime()));
         registerTypeConvert(LocalDateTime.class, Timestamp.class, Timestamp::valueOf);
-
-
         // LOCAL DATE
         registerTypeConvert(LocalDate.class, Long.class, ld -> ld.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
         registerTypeConvert(LocalDate.class, Instant.class, ld -> ld.atStartOfDay(ZoneId.systemDefault()).toInstant());
@@ -430,7 +300,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(LocalDate.class, java.sql.Date.class, java.sql.Date::valueOf);
         registerTypeConvert(LocalDate.class, Time.class, ld -> null);
         registerTypeConvert(LocalDate.class, Timestamp.class, ld -> Timestamp.valueOf(ld.atStartOfDay()));
-
         // LOCAL TIME
         registerTypeConvert(LocalTime.class, Long.class, source -> Instant.now().toEpochMilli());
         registerTypeConvert(LocalTime.class, Instant.class, lt -> null);
@@ -443,7 +312,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(LocalTime.class, java.sql.Date.class, lt -> java.sql.Date.valueOf(LocalDate.MIN));
         registerTypeConvert(LocalTime.class, Time.class, Time::valueOf);
         registerTypeConvert(LocalTime.class, Timestamp.class, lt -> new Timestamp(calendarOf(lt).getTimeInMillis()));
-
         // OFFSET DATE TIME
         registerTypeConvert(OffsetDateTime.class, Long.class, odt -> odt.toInstant().toEpochMilli());
         registerTypeConvert(OffsetDateTime.class, Instant.class, OffsetDateTime::toInstant);
@@ -456,7 +324,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(OffsetDateTime.class, java.sql.Date.class, odt -> java.sql.Date.valueOf(odt.toLocalDate()));
         registerTypeConvert(OffsetDateTime.class, Time.class, odt -> Time.valueOf(odt.toLocalTime()));
         registerTypeConvert(OffsetDateTime.class, Timestamp.class, odt -> Timestamp.from(odt.toInstant()));
-
         // ZONED DATE TIME
         registerTypeConvert(ZonedDateTime.class, Long.class, zdt -> zdt.toInstant().toEpochMilli());
         registerTypeConvert(ZonedDateTime.class, Instant.class, ChronoZonedDateTime::toInstant);
@@ -469,7 +336,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(ZonedDateTime.class, java.sql.Date.class, zdt -> java.sql.Date.valueOf(zdt.toLocalDate()));
         registerTypeConvert(ZonedDateTime.class, Time.class, zdt -> Time.valueOf(zdt.toLocalTime()));
         registerTypeConvert(ZonedDateTime.class, Timestamp.class, zdt -> Timestamp.from(zdt.toInstant()));
-
         // SQL DATE
         registerTypeConvert(java.sql.Date.class, Long.class, Date::getTime);
         registerTypeConvert(java.sql.Date.class, Instant.class, date -> Instant.ofEpochMilli(date.getTime()));
@@ -482,7 +348,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(java.sql.Date.class, Date.class, date -> new Date(date.getTime()));
         registerTypeConvert(java.sql.Date.class, Time.class, date -> null);
         registerTypeConvert(java.sql.Date.class, Timestamp.class, date -> new Timestamp(date.getTime()));
-
         // TIME
         registerTypeConvert(Time.class, Long.class, Time::getTime);
         registerTypeConvert(Time.class, Instant.class, time -> Instant.ofEpochMilli(time.getTime()));
@@ -507,7 +372,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Time.class, java.sql.Date.class, time -> null);
         registerTypeConvert(Time.class, Date.class, time -> new Date(time.getTime()));
         registerTypeConvert(Time.class, Timestamp.class, time -> Timestamp.valueOf(time.toLocalTime().atDate(LocalDate.ofEpochDay(0))));
-
         // SQL Timestamp
         registerTypeConvert(Timestamp.class, Long.class, Timestamp::getTime);
         registerTypeConvert(Timestamp.class, Instant.class, Timestamp::toInstant);
@@ -520,7 +384,6 @@ public class TypeConversionRegister<S, T> {
         registerTypeConvert(Timestamp.class, java.sql.Date.class, timestamp -> new java.sql.Date(timestamp.getTime()));
         registerTypeConvert(Timestamp.class, Time.class, timestamp -> new Time(timestamp.getTime()));
         registerTypeConvert(Timestamp.class, Date.class, timestamp -> new Date(timestamp.getTime()));
-
         // STRING TIME
         registerTypeConvert(String.class, Date.class, string -> temporalOf(Date.class, string, time -> Date.from(Instant.from(time))));
         registerTypeConvert(String.class, Instant.class, string -> temporalOf(Instant.class, string, Instant::from));
@@ -539,36 +402,22 @@ public class TypeConversionRegister<S, T> {
     }
 
     public static <T> T temporalOf(final Class<T> target, final String string, final java.util.function.Function<TemporalAccessor, T> converter) {
-        final String input = string.replaceAll("\\s+", " ").replace(" at ", " ");
-//            .replaceFirst("^(\\d{4})/(\\d{1,2})/(\\d{1,2})(\\b)", "$1-$2-$3$4");
-        for (final DateTimeFormatter formatter : DATE_TIME_FORMATTERS) {
-            try {
-                return converter.apply(normalizeTemporal(formatter.parse(input)));
-            } catch (final DateTimeException ignored) {
-                // parse or extraction failed; try next formatter
-            }
-            try {
-                return berlin.yuna.typemap.logic.TypeConverter.convertObj(toTimestampMs(Long.parseLong(string)), target);
-            } catch (final Exception ignored) {
-                // not a pure number; keep trying
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static TemporalAccessor normalizeTemporal(final TemporalAccessor ta) {
         // Already has an instant or zone/offset -> leave it alone
-        if (ta.isSupported(ChronoField.INSTANT_SECONDS)) return ta;
-        if (ta.query(TemporalQueries.zone()) != null) return ta;               // ZoneId or ZoneOffset present
-        if (ta.isSupported(ChronoField.OFFSET_SECONDS)) return ta;             // offset-only
-
+        if (ta.isSupported(ChronoField.INSTANT_SECONDS))
+            return ta;
+        // ZoneId or ZoneOffset present
+        if (ta.query(TemporalQueries.zone()) != null)
+            return ta;
+        // offset-only
+        if (ta.isSupported(ChronoField.OFFSET_SECONDS))
+            return ta;
         final ZoneId zone = ZoneId.systemDefault();
-
-        final boolean hasDate = ta.isSupported(ChronoField.EPOCH_DAY)
-            || ta.query(TemporalQueries.localDate()) != null;
-        final boolean hasTime = ta.isSupported(ChronoField.NANO_OF_DAY)
-            || ta.query(TemporalQueries.localTime()) != null;
-
+        final boolean hasDate = ta.isSupported(ChronoField.EPOCH_DAY) || ta.query(TemporalQueries.localDate()) != null;
+        final boolean hasTime = ta.isSupported(ChronoField.NANO_OF_DAY) || ta.query(TemporalQueries.localTime()) != null;
         if (hasDate && hasTime) {
             return ZonedDateTime.of(LocalDate.from(ta), LocalTime.from(ta), zone);
         }
@@ -578,54 +427,33 @@ public class TypeConversionRegister<S, T> {
         if (hasTime) {
             return ZonedDateTime.of(LocalDate.now(zone), LocalTime.from(ta), zone);
         }
-        return ta; // nothing to upgrade
+        // nothing to upgrade
+        return ta;
     }
 
-
     public static long toTimestampMs(final long timestamp) {
-        return timestamp > 1800000000 ? timestamp : timestamp * 1000;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Calendar calendarOf(final long timeInMs) {
-        final Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(timeInMs);
-        return calendar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Calendar calendarOf(final Date date) {
-        final Calendar cal = Calendar.getInstance();
-        cal.setTime(date);
-        return cal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Calendar calendarOf(final LocalTime localTime) {
-        final Calendar cal = Calendar.getInstance();
-        cal.set(Calendar.HOUR_OF_DAY, localTime.getHour());
-        cal.set(Calendar.MINUTE, localTime.getMinute());
-        cal.set(Calendar.SECOND, localTime.getSecond());
-        cal.set(Calendar.MILLISECOND, localTime.getNano() / 1_000_000);
-        return cal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String stringOf(final Throwable throwable) {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(throwable).append(LINE_SEPARATOR);
-        extractCause(sb, throwable, false);
-
-        // Include cause exceptions in the output
-        Throwable cause = throwable.getCause();
-        while (cause != null) {
-            sb.append("Caused by: ").append(cause).append(LINE_SEPARATOR);
-            extractCause(sb, cause, false);
-            cause = cause.getCause();
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void extractCause(final StringBuilder sb, final Throwable throwable, final boolean includeJavaStack) {
         final int previousLength = sb.length();
-        final int[] counter = new int[]{0};
+        final int[] counter = new int[] { 0 };
         for (final StackTraceElement ste : throwable.getStackTrace()) {
             // Check if the class name does not start with 'java.' or 'javax.'
             if (includeJavaStack || (IGNORED_TRACE_ELEMENTS.stream().noneMatch(ignoredElement -> ste.getClassName().startsWith(ignoredElement)))) {
@@ -636,7 +464,6 @@ public class TypeConversionRegister<S, T> {
             }
             counter[0] = counter[0] + 1;
         }
-
         if (!includeJavaStack && sb.length() == previousLength) {
             extractCause(sb, throwable, true);
         }
@@ -644,6 +471,7 @@ public class TypeConversionRegister<S, T> {
 
     // ########## FLUENT & REGISTRATION ##########
     private final Class<S> source;
+
     private final Class<T> target;
 
     /**
@@ -655,7 +483,7 @@ public class TypeConversionRegister<S, T> {
      * @return An instance of TypeConversionRegister for chaining the next steps.
      */
     public static <S> TypeConversionRegister<S, S> conversionFrom(final Class<S> source) {
-        return new TypeConversionRegister<>(source, source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,7 +494,7 @@ public class TypeConversionRegister<S, T> {
      * @return An instance of TypeConversionRegister for chaining the conversion function.
      */
     public <D> TypeConversionRegister<S, D> to(final Class<D> target) {
-        return new TypeConversionRegister<>(this.source, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -678,8 +506,7 @@ public class TypeConversionRegister<S, T> {
      */
     @SuppressWarnings("UnusedReturnValue")
     public TypeConversionRegister<S, T> register(final FunctionOrNull<S, T> conversion) {
-        registerTypeConvert(source, target, conversion);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TypeConversionRegister(final Class<S> source, final Class<T> target) {

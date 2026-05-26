@@ -5,14 +5,12 @@ import berlin.yuna.typemap.model.TypeList;
 import berlin.yuna.typemap.model.TypeMapI;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
-
 import javax.xml.transform.*;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.StringWriter;
 import java.util.Collection;
 import java.util.Map;
-
 import static berlin.yuna.typemap.logic.ArgsDecoder.hasText;
 import static berlin.yuna.typemap.logic.XmlDecoder.documentBuilder;
 
@@ -30,61 +28,15 @@ public class XmlEncoder {
      * @throws IllegalStateException if an error occurs during XML generation.
      */
     public static String toXml(final Collection<?> collection) {
-        if (collection == null || collection.isEmpty() || (!(collection.iterator().next() instanceof Pair))) {
-            return "";
-        }
-        try {
-            final Document doc = documentBuilder().newDocument();
-
-            final Pair<?, ?> rootInfo = (Pair<?, ?>) collection.iterator().next();
-            final Element rootElement = doc.createElement(rootInfo.key(String.class));
-            doc.appendChild(rootElement);
-            addNodes(doc, rootElement, rootInfo.value());
-            return toXml(doc);
-        } catch (final Exception e) {
-            throw new IllegalStateException("Error generating XML", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String toXmlMap(final TypeMapI<?> map) {
-        if (map == null || map.isEmpty()) {
-            return "";
-        }
-        final java.util.Iterator<Map.Entry<Object, Object>> iterator = map.entrySet().iterator();
-        final Map.Entry<Object, Object> first = iterator.hasNext() ? iterator.next() : null;
-        if (first != null && map.size() == 1 && first.getKey() instanceof String && first.getValue() instanceof Collection<?>) {
-            final TypeList content = new TypeList((Collection<?>) first.getValue());
-            return toXml(java.util.Collections.singletonList(new Pair<>(first.getKey(), content)));
-        }
-        if (first == null) {
-            return "";
-        }
-        final TypeList content = new TypeList();
-        final Object rootValue = first.getValue();
-        if (rootValue instanceof final Collection<?> collection) {
-            content.addAll(collection);
-        } else if (rootValue != null) {
-            content.add(rootValue);
-        }
-        while (iterator.hasNext()) {
-            final Map.Entry<Object, Object> entry = iterator.next();
-            content.add(new Pair<>(String.valueOf(entry.getKey()), entry.getValue()));
-        }
-        return toXml(java.util.Collections.singletonList(new Pair<>(String.valueOf(first.getKey()), content)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String toXml(final TypeList list) {
-        if (list == null || list.isEmpty()) {
-            return "";
-        }
-        if (list.get(0) instanceof Pair<?, ?>) {
-            return toXml((Collection<?>) list);
-        }
-        final TypeList entries = new TypeList();
-        for (final Object item : list) {
-            entries.add(new Pair<>("item", item));
-        }
-        return toXml(java.util.Collections.singletonList(new Pair<>("root", entries)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +105,6 @@ public class XmlEncoder {
             // Disable external entity processing
             transformerFactory.setAttribute("http://javax.xml.XMLConstants/property/accessExternalDTD", "");
             transformerFactory.setAttribute("http://javax.xml.XMLConstants/property/accessExternalStylesheet", "");
-
             final Transformer transformer = transformerFactory.newTransformer();
             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
             transformer.setOutputProperty(OutputKeys.INDENT, "no");

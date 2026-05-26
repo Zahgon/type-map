@@ -30,10 +30,6 @@ public interface FunctionOrNull<S, T> {
      * @return the function result or null if an exception occurs.
      */
     default T apply(final S source) {
-        try {
-            return applyWithException(source);
-        } catch (final Exception ignored) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

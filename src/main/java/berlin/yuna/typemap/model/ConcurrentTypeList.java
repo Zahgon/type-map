@@ -1,11 +1,8 @@
 package berlin.yuna.typemap.model;
 
-
 import berlin.yuna.typemap.logic.JsonDecoder;
-
 import java.util.Collection;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import static java.util.Optional.ofNullable;
 
 /**
@@ -49,12 +46,7 @@ public class ConcurrentTypeList extends CopyOnWriteArrayList<Object> implements 
      */
     @Override
     public ConcurrentTypeList addR(final int index, final Object value) {
-        if (index >= 0 && index < this.size()) {
-            super.add(index, value);
-        } else {
-            super.add(value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,12 +57,7 @@ public class ConcurrentTypeList extends CopyOnWriteArrayList<Object> implements 
      * @return the updated {@link ConcurrentTypeList} instance for chaining.
      */
     public ConcurrentTypeList addR(final Object index, final Object value) {
-        if (index == null) {
-            super.add(value);
-        } else if (index instanceof Number) {
-            this.addR(((Number) index).intValue(), value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,6 +68,6 @@ public class ConcurrentTypeList extends CopyOnWriteArrayList<Object> implements 
      */
     @Override
     public Object get(final int index) {
-        return index >= 0 && index < this.size() ? super.get(index) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

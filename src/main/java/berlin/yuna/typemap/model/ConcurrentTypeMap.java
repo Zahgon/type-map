@@ -1,12 +1,9 @@
 package berlin.yuna.typemap.model;
 
-
 import berlin.yuna.typemap.logic.ArgsDecoder;
 import berlin.yuna.typemap.logic.JsonDecoder;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import static java.util.Optional.ofNullable;
 
 /**
@@ -56,7 +53,7 @@ public class ConcurrentTypeMap extends ConcurrentHashMap<Object, Object> impleme
      * @return the updated {@link ConcurrentTypeMap} instance for chaining.
      */
     public ConcurrentTypeMap addR(final Object key, final Object value) {
-        return putR(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,15 +63,6 @@ public class ConcurrentTypeMap extends ConcurrentHashMap<Object, Object> impleme
      * @return a new {@link ConcurrentTypeMap} containing the specified mappings.
      */
     public static ConcurrentTypeMap concurrentMapOf(final Object... input) {
-        if (input == null)
-            return new ConcurrentTypeMap();
-        if ((input.length & 1) != 0)
-            throw new InternalError("length is odd");
-
-        final ConcurrentTypeMap result = new ConcurrentTypeMap();
-        for (int i = 0; i < input.length; i += 2) {
-            result.put(input[i], input[i + 1]);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

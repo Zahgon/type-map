@@ -17,12 +17,12 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
     private static final Type<?> EMPTY = new Type<>(null);
 
     public static <T> Type<T> typeOf(final T value) {
-        return new Type<>(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public static <T> Type<T> empty() {
-        return (Type<T>) EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type(final T value) {
@@ -30,12 +30,11 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
     }
 
     public T value() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type<T> value(final T value) {
-        this.value = value;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +59,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      */
     @Override
     public Type<TypeMapI<?>> typeMapOpt() {
-        return value instanceof TypeMapI ? typeOf((TypeMapI<?>) value) : empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +69,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      */
     @Override
     public Type<TypeListI<?>> typeListOpt() {
-        return value instanceof TypeListI ? typeOf((TypeListI<?>) value) : empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,8 +80,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * @return The current instance for method chaining.
      */
     public Type<T> ifPresent(final Consumer<T> action) {
-        ifPresentOrElse(action, null);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,13 +92,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * @return The current instance for method chaining.
      */
     public Type<T> ifPresentOrElse(final Consumer<T> action, final Runnable orElse) {
-        if (value != null) {
-            if(action != null)
-                action.accept(value);
-        } else if (orElse != null) {
-            orElse.run();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +106,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * given predicate, otherwise an empty {@link Type}
      */
     public Type<T> filter(final Predicate<? super T> predicate) {
-        return (value != null && predicate != null && predicate.test(value)) ? this : new Type<>(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +120,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * @return an {@link Type} describing the result of applying a mapping
      */
     public <R> Type<R> map(final Function<? super T, ? extends R> mapper) {
-        return (value != null && mapper != null) ? new Type<>(mapper.apply(value)) : new Type<>(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,12 +134,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * present, otherwise an empty {@link Type}
      */
     public <R> Type<R> flatMap(final Function<? super T, ? extends Type<? extends R>> mapper) {
-        if (value != null && mapper != null) {
-            @SuppressWarnings("unchecked") final Type<R> result = (Type<R>) mapper.apply(value);
-            return result != null ? result : new Type<>(null);
-        } else {
-            return new Type<>(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,14 +147,9 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * function to the value of this {@link Type}, if a value is
      * present, otherwise an empty {@link Type}
      */
-    @SuppressWarnings({"unchecked", "java:S2789", "java:S4968"})
+    @SuppressWarnings({ "unchecked", "java:S2789", "java:S4968" })
     public <R> Type<R> flatOpt(final Function<? super T, ? extends Optional<? extends R>> mapper) {
-        if (value != null && mapper != null) {
-            final Optional<R> result = (Optional<R>) mapper.apply(value);
-            return result != null && result.isPresent() ? new Type<>(result.get()) : new Type<>(null);
-        } else {
-            return new Type<>(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +159,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * @return the value(s) as a {@link Stream}
      */
     public Stream<T> stream() {
-        return value != null ? Stream.of(value) : Stream.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +169,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * @return the value, if present, otherwise {@code other}
      */
     public T orElse(final T other) {
-        return value != null ? value : other;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,7 +181,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * supplying function
      */
     public T orElseGet(final Supplier<? extends T> supplier) {
-        return value != null ? value : supplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +190,7 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * @return the non-{@code null} value described by this {@code Optional}
      */
     public T orElseThrow() {
-        return orElseThrow(() -> new NoSuchElementException("No value present"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,27 +200,22 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      * @return the non-{@code null} value described by this {@code Optional}
      */
     public <X extends Throwable> T orElseThrow(final Supplier<? extends X> exceptionSupplier) throws X {
-        if (value != null) {
-            return value;
-        } else {
-            throw exceptionSupplier.get();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object o) {
-        if (!(o instanceof final Type<?> type)) return false;
-        return Objects.equals(value, type.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toJson(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,6 +225,6 @@ public class Type<T> implements Iterable<T>, TypeInfo<Type<T>> {
      */
     @Override
     public Iterator<T> iterator() {
-        return Stream.of(value).iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

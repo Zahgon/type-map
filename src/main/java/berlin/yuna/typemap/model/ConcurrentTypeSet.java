@@ -1,11 +1,8 @@
 package berlin.yuna.typemap.model;
 
-
 import berlin.yuna.typemap.logic.JsonDecoder;
-
 import java.util.Collection;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import static java.util.Optional.ofNullable;
 
 /**
@@ -54,10 +51,7 @@ public class ConcurrentTypeSet extends CopyOnWriteArrayList<Object> implements T
      */
     @Override
     public boolean add(final Object value) {
-        if (!this.contains(value)) {
-            return super.add(value);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,13 +62,7 @@ public class ConcurrentTypeSet extends CopyOnWriteArrayList<Object> implements T
      */
     @Override
     public void add(final int index, final Object value) {
-        if (!this.contains(value)) {
-            if (index >= 0 && index < this.size()) {
-                super.add(index, value);
-            } else {
-                super.add(value);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,13 +91,7 @@ public class ConcurrentTypeSet extends CopyOnWriteArrayList<Object> implements T
      */
     @Override
     public boolean addAll(final Collection<?> collection) {
-        boolean modified = false;
-        for (final Object value : collection) {
-            if (add(value)) {
-                modified = true;
-            }
-        }
-        return modified;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,8 +103,7 @@ public class ConcurrentTypeSet extends CopyOnWriteArrayList<Object> implements T
      */
     @Override
     public ConcurrentTypeSet addR(final int index, final Object value) {
-        this.add(index, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,11 +114,6 @@ public class ConcurrentTypeSet extends CopyOnWriteArrayList<Object> implements T
      * @return the updated {@link ConcurrentTypeSet} instance for chaining.
      */
     public ConcurrentTypeSet addR(final Object index, final Object value) {
-        if (index == null) {
-            super.add(value);
-        } else if (index instanceof Number) {
-            this.addR(((Number) index).intValue(), value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

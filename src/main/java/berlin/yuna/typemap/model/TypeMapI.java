@@ -1,12 +1,11 @@
 package berlin.yuna.typemap.model;
 
 import berlin.yuna.typemap.logic.XmlEncoder;
-
 import java.util.Map;
 import java.util.stream.Stream;
-
 import static berlin.yuna.typemap.model.Type.empty;
 import static berlin.yuna.typemap.model.Type.typeOf;
+
 public interface TypeMapI<C extends TypeMapI<C>> extends Map<Object, Object>, TypeInfo<C> {
 
     /**
@@ -18,27 +17,26 @@ public interface TypeMapI<C extends TypeMapI<C>> extends Map<Object, Object>, Ty
      */
     @SuppressWarnings("unchecked")
     default C putR(final Object key, final Object value) {
-        put(key, value);
-        return (C) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Type<TypeMapI<?>> typeMapOpt() {
-        return typeOf(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Type<TypeListI<?>> typeListOpt() {
-        return empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String toXML() {
-        return XmlEncoder.toXmlMap(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Streams map content as key/value pairs.
      */
     default Stream<Pair<String, Object>> streamPairs() {
-        return streamPairs(null, (Object[]) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +45,7 @@ public interface TypeMapI<C extends TypeMapI<C>> extends Map<Object, Object>, Ty
      * @param valueType optional target type for values
      */
     default <V> Stream<Pair<String, V>> streamPairs(final Class<V> valueType) {
-        return streamPairs(valueType, (Object[]) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +55,7 @@ public interface TypeMapI<C extends TypeMapI<C>> extends Map<Object, Object>, Ty
      * @param path      path to a nested map/list
      */
     default <V> Stream<Pair<String, V>> streamPairs(final Class<V> valueType, final Object... path) {
-        return TypeInfo.super.streamAny(valueType, path).map(p -> new Pair<>(String.valueOf(p.key()), p.value()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,6 +64,6 @@ public interface TypeMapI<C extends TypeMapI<C>> extends Map<Object, Object>, Ty
      * @param path path to a nested map/list
      */
     default Stream<Pair<String, Object>> streamPairs(final Object... path) {
-        return streamPairs(null, path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
